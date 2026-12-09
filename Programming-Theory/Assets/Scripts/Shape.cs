@@ -27,10 +27,20 @@ public abstract class Shape : MonoBehaviour
     // ABSTRACTION: Tıklama sonrası gerçekleşen tüm adımlar tek bir yüksek seviyeli metotta gizlenir
     public void Interact()
     {
+        if (ClickCount >= MaxClicks)
+        {
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.UpdateInfoText($"{ShapeName} maksimum tıklama sınırına ({MaxClicks}) ulaştı!");
+            }
+            return;
+        }
+
         IncrementClick();
         PerformAction();
         DisplayInfo();
     }
+
 
     private void IncrementClick()
     {
@@ -52,5 +62,13 @@ public abstract class Shape : MonoBehaviour
         {
             UIManager.Instance.UpdateInfoText(GetDescription());
         }
+    }
+
+    private int maxClicks = 3;
+
+    public int MaxClicks
+    {
+        get { return maxClicks; }
+        protected set { maxClicks = Mathf.Max(3, value); } // MaxClicks en az 3 olmalı
     }
 }
